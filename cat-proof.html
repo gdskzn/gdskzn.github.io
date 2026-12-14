@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI video production | Guangda Liu</title>
-  <meta name="description" content="How I turned product photos into a campaign film and a social cut with Seedance and CapCut.">
+  <title>AI video production with Seedance 2.5 | Guangda Liu</title>
+  <meta name="description" content="How I turned product photos into a campaign film and a social cut with Seedance 2.5 and CapCut.">
   <meta name="theme-color" content="#f8f7f0">
   <link rel="icon" href="assets/gl.svg" type="image/svg+xml">
   <link rel="stylesheet" href="home.css">
@@ -24,36 +24,66 @@
 </nav></header>
 <main class="wrap" id="main"><a class="return" href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg> All projects</a>
 <article class="studio">
-<section class="screening">
- <div><p class="eyebrow">AI video production</p>
- <h1>Two ways to sell a <em>cable sleeve.</em></h1>
- <p class="story">For my personal concept campaign, <i>Cat Proof</i>, I tried two openings. One starts with a cat chewing a charger. The other puts the cable between a dinosaur’s teeth.</p>
- <div class="credits">Product photography &nbsp; / &nbsp; Seedance 2.5 &nbsp; / &nbsp; CapCut</div></div>
- <div class="cinema">
- <div class="cuts" role="group" aria-label="Choose a film">
- <button type="button" aria-pressed="true" aria-controls="player" data-file="campaign" data-frame="film">Campaign film <span>0:30</span></button>
- <button type="button" aria-pressed="false" aria-controls="player" data-file="social" data-frame="teaser">Social cut <span>0:18</span></button>
- </div>
- <video id="player" aria-label="Cat Proof campaign film" controls playsinline preload="none" poster="assets/film.jpg" src="assets/campaign.mp4"></video>
- <p class="note" aria-live="polite" id="cut-note">The 30-second film gives the damaged charger a close-up before introducing the sleeve.</p>
- </div>
+<section class="screening" aria-label="Cat Proof video campaign">
+  <div class="film-pitch">
+    <p class="eyebrow">Cat Proof &nbsp; • &nbsp; Personal concept campaign</p>
+    <h1>AI video with<br><em>Seedance 2.5</em></h1>
+    <p class="story">How do you sell a cable sleeve to a cat owner? I gave a house cat a dinosaur’s bite. I photographed the sleeve at home, generated the footage in Seedance and edited both ads in CapCut.</p>
+    <div class="cuts" role="group" aria-label="Play a film">
+      <button type="button" aria-label="Play social cut, about 18 seconds" aria-pressed="true" aria-controls="player" data-file="social"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1.5 14 8 3 14.5Z"/></svg>Social cut <span>~18s</span></button>
+      <button type="button" aria-label="Play campaign film, 30 seconds" aria-pressed="false" aria-controls="player" data-file="campaign"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1.5 14 8 3 14.5Z"/></svg>Campaign film <span>30s</span></button>
+    </div>
+    <a class="method-link" href="#production">From photo to film <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="cinema">
+    <div class="theatre">
+      <video id="player" aria-label="Cat Proof social cut" controls playsinline preload="none" poster="assets/social-1.jpg" src="assets/social.mp4"></video>
+      <button type="button" id="watch" hidden aria-label="Play the social cut from the start">
+        <span><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M5 3 15 9 5 15Z"/></svg></span>
+      </button>
+    </div>
+    <div class="reel-heading"><b id="cut-name">Social cut</b><span id="player-help">Select a frame to play from that shot</span></div>
+    <div class="shot-list" role="group" aria-label="Play from a scene"></div>
+    <p id="cut-note" class="note" aria-live="polite">I saved the cat for the last few seconds so the scale of the bite becomes the joke.</p>
+    <noscript><a href="assets/campaign.mp4">Watch the 30-second campaign film</a></noscript>
+  </div>
 </section>
-<section class="craft"><p class="eyebrow">Behind the campaign</p>
-<h2>From a photo on my floor to a finished ad</h2>
-<div class="process">
- <figure><div class="raw"><a href="assets/raw-product-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/raw-product-1.jpg" alt="Original photo of the sleeved cable beside a power strip"></a><a target="_blank" rel="noopener" href="assets/raw-product-2.jpg"><img loading="lazy" src="assets/raw-product-2.jpg" alt="Second photo of the sleeve on the floor"></a></div>
- <figcaption><h3>01 &nbsp; Product photography</h3><p>I photographed the sleeve at home. The spiral shape and iridescent finish gave me two details to carry into the ads.</p></figcaption></figure>
- <figure><a href="assets/brand-poster.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/brand-poster.png" alt="Concept poster showing a luminous spiral cable sleeve and a cat"></a>
- <figcaption><h3>02 &nbsp; Art direction</h3><p>I used AI to develop a poster around a close-up of the spiral. The dark background makes the colours stand out and leaves room for the cat.</p></figcaption></figure>
- <figure><a href="assets/teaser.jpg" target="_blank" rel="noopener"><img class="still" loading="lazy" src="assets/teaser.jpg" alt="Frame from the social cut with the cat looking at the cable"></a>
- <figcaption><h3>03 &nbsp; Motion and editing</h3><p>I generated footage with Seedance and edited both cuts in CapCut. In the shorter version, the dinosaur sets up the joke and the cat gets the last word.</p></figcaption></figure>
-</div></section>
-<section class="print"><div><p class="eyebrow">Social creative</p><h2>Two takes on the same promise</h2><p class="story">For Facebook I put the damaged cable and the protected one side by side. For Instagram I gave the product a full portrait frame.</p>
-<a class="external" href="https://gdskzn.github.io/catproof-portfolio/" target="_blank" rel="noopener">Original Cat Proof project <svg aria-hidden="true"><use href="#out"/></svg></a></div>
-<a href="assets/cat.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/cat.png" alt="Facebook concept showing the problem and solution side by side"></a>
-<a href="assets/instagram-ad.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/instagram-ad.png" alt="Instagram concept focused on the sleeve"></a>
+
+<section class="production" id="production">
+  <div class="prod-title"><div><p class="eyebrow">Behind the shots</p><h2>Keeping the product recognizable</h2></div>
+  <p>The two details I wanted to keep were the spiral and the way it catches the light. Follow them from my original photo to the final close-up.</p></div>
+  <div class="process">
+    <figure>
+      <a class="enlarge original" href="assets/raw-product-1.jpg" data-name="Original product photo" aria-label="Enlarge original product photo"><img src="assets/raw-product-1.jpg" alt="The sleeve curving across a wood floor beside a power strip"><span><svg aria-hidden="true"><use href="#out"/></svg></span></a>
+      <figcaption><h3><span>01</span> Product photography</h3><p>I photographed the sleeve on my floor to capture the coil and its colour shifts.</p>
+        <a class="alt-shot" href="assets/raw-product-2.jpg" data-name="Second product photo">See the second photo <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </figcaption>
+    </figure>
+    <figure>
+      <a class="enlarge poster" href="assets/brand-poster.png" data-name="Cat Proof concept poster" aria-label="Enlarge concept poster"><img src="assets/brand-poster.png" alt="Concept poster with a glowing loop of cable against a dark background"><span><svg aria-hidden="true"><use href="#out"/></svg></span></a>
+      <figcaption><h3><span>02</span> Art direction</h3><p>I set the iridescent coil against a dark background. The cat stays at the edge of the poster, watching the cable.</p></figcaption>
+    </figure>
+    <figure>
+      <a class="enlarge close-shot" href="assets/campaign-2.jpg" data-name="Campaign film · Product close-up" aria-label="Enlarge the product close-up"><img src="assets/campaign-2.jpg" alt="Blue and pink reflections on the spiral in a frame from the campaign film"><span><svg aria-hidden="true"><use href="#out"/></svg></span></a>
+      <figcaption><h3><span>03</span> Motion and editing</h3><p>After the cat bites down, I cut to a close-up. The reflections along the spiral bring the viewer back to the product.</p>
+        <button class="alt-shot" id="jump">Play this shot at 0:19 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </figcaption>
+    </figure>
+  </div>
 </section>
-</article><script src="cuts.js"></script><nav aria-label="More projects" class="related"><a href="index.html#work">All projects</a><a href="shopify.html">Shopify <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="hibid.html">HiBid <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="listing-workflow.html">Automation <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav>
+
+<section class="print">
+  <div><p class="eyebrow">Social creative &nbsp; / &nbsp; Concept ads</p>
+    <h2>What changes in the feed?</h2>
+    <p class="story">For Facebook, I put the damaged charger beside the sleeved cable so the problem and solution fit into one glance. For Instagram, I gave the spiral most of the frame and saved the bottom for product details.</p>
+    <a class="external" href="https://gdskzn.github.io/catproof-portfolio/" target="_blank" rel="noopener">Original Cat Proof project <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+  <figure><a class="enlarge" href="assets/cat.png" data-name="Facebook concept" aria-label="Enlarge Facebook concept"><img loading="lazy" src="assets/cat.png" alt="Facebook concept comparing a damaged charger with a protected one"><span><svg aria-hidden="true"><use href="#out"/></svg></span></a><figcaption>Facebook</figcaption></figure>
+  <figure><a class="enlarge" href="assets/instagram-ad.png" data-name="Instagram concept" aria-label="Enlarge Instagram concept"><img loading="lazy" src="assets/instagram-ad.png" alt="Portrait Instagram concept showing the coiled sleeve and product details"><span><svg aria-hidden="true"><use href="#out"/></svg></span></a><figcaption>Instagram</figcaption></figure>
+</section>
+</article>
+<dialog id="gallery" aria-labelledby="gallery-label"><div><span id="gallery-label"></span><form method="dialog"><button aria-label="Close image" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form></div><img alt=""></dialog>
+<script src="cuts.js"></script><nav aria-label="More projects" class="related"><a href="index.html#work">All projects</a><a href="shopify.html">Shopify <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="hibid.html">HiBid <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="listing-workflow.html">Automation <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav>
 </main>
   <footer class="wrap" id="contact">
     <div><h2>Get in touch</h2><a href="mailto:gdbznwc@gmail.com">gdbznwc@gmail.com <svg aria-hidden="true"><use href="#out"/></svg></a></div>

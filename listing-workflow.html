@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI, automation and technical tools | Guangda Liu</title>
+  <title>AI automation for eBay listings | Guangda Liu</title>
   <meta name="description" content="A hands-on eBay batch review and examples of AI-assisted customer support, analytics and website changes.">
   <meta name="theme-color" content="#f8f7f0">
   <link rel="icon" href="assets/gl.svg" type="image/svg+xml">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="portfolio.css">
   
+<link rel="stylesheet" href="automation.css">
+  <script defer src="review.js"></script>
 </head>
 <body class="listing-workflow">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,32 +24,112 @@
     <a class="wordmark" href="index.html" aria-label="Guangda Liu, home"><img src="assets/gl.svg" width="55" height="42" alt="">Guangda Liu</a>
 <nav aria-label="Main"><a href="shopify.html">Shopify</a><a href="hibid.html">HiBid</a><a href="listing-workflow.html" aria-current="page">Automation</a><a href="cat-proof.html">AI video</a><a href="about.html">About</a>      <a class="resume" href="Guangda-Liu.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
 </nav></header>
-<main class="wrap" id="main"><a class="return" href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg> All projects</a>
-
-  <section class="case-intro">
-    <div><p class="eyebrow">AI &amp; automation &nbsp; / &nbsp; eBay</p>
+<main class="wrap" id="main">
+<a class="return" href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg> All projects</a>
+<section class="batch-lead">
+  <div>
+    <p class="eyebrow">Toytexx &nbsp; • &nbsp; AI automation for eBay</p>
     <h1>100 products.<br><em>One import file.</em></h1>
-    <p class="story">Entering one product used to take about five minutes. Now I use AI to prepare an import file for about 100 products in that time. I still review the file before uploading it.</p>
-    <a class="primary" href="review.html">Try the listing demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    <p class="note">The demo uses fictional products and runs in your browser.</p></div>
-    <figure><div class="cover"><div class="scene"><div class="file-photo" aria-hidden="true">
-    <div class="faux-sheet"><div class="s-title"><span>eBay</span>Listing review <i></i></div>
-    <div class="s-table"><span>SKU</span><span>Stock</span><span>Price</span><span>Check</span>
-    <b>DEMO-001</b><b>12</b><b>$9.99</b><i>✓</i><b>DEMO-002</b><b>13</b><b>$11.99</b><i>✓</i><b>DEMO-003</b><b>14</b><b>$13.99</b><i>✓</i><b>DEMO-004</b><b>15</b><b>$15.99</b><i>✓</i></div></div>
-    <div class="file-badge"><span>CSV</span></div>
-    <div class="stamp"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>100 rows</div>
-</div></div></div><figcaption>eBay catalogue preparation &nbsp; · &nbsp; Sample inventory</figcaption></figure>
-  </section>
-  <section class="split"><div><p class="eyebrow">Catalogue automation</p><h2>What happens before upload</h2>
-  <p>I built a reusable workflow and showed teammates how to prepare product batches. The five-minute estimate covers file preparation. Review and upload take additional time.</p></div>
-  <ol class="steps"><li><b>Prepare</b><span>Pull product records and draft descriptions in the CSV template.</span></li><li><b>Check twice</b><span>Flag missing fields, then compare values with the source records.</span></li><li><b>Review</b><span>I confirm stock, price and description before sending the batch to eBay.</span></li></ol></section>
-  <section class="split"><div><p class="eyebrow">More technical work</p><h2>Tools I use across the business</h2></div>
+    <p class="story">I used to spend about five minutes entering one product by hand. I built a ChatGPT workflow that drafts a CSV for <strong>100 products in about five minutes.</strong> I review the file before uploading it.</p>
+    <div class="actions"><a class="primary" href="#review">Try the review <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="under" href="#method">How I built it</a></div>
+  </div>
+  <figure>
+    <a class="illustration" href="#review" aria-label="Compare a draft lamp price of $149.90 with its $14.99 source price in the interactive sample">
+      <div class="art" aria-hidden="true">
+        <div class="ledger">
+          <div class="ledger-top"><b><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M10 9v12"/></svg>ebay_listings.csv</b><span>100 rows</span></div>
+          <div class="grid">
+            <i></i><b>SKU</b><b>Product</b><b>Stock</b><b>Price</b>
+            <i>1</i><span>DEMO-001</span><span>Desk lamp</span><span>12</span><strong>$149.90</strong>
+            <i>2</i><span>DEMO-002</span><span>Storage bin</span><span>13</span><span>$11.99</span>
+            <i>3</i><span>DEMO-003</span><span>Tote bag</span><span>14</span><span>$13.99</span>
+            <i>4</i><span>DEMO-004</span><span>Garden hose</span><span>15</span><span>$15.99</span>
+            <i>5</i><span>DEMO-005</span><span>Phone stand</span><span>16</span><span>$17.99</span>
+          </div>
+        </div>
+        <div class="callout"><b><span>!</span> Price mismatch <svg aria-hidden="true"><use href="#arrow"/></svg></b>
+          <div><del>$149.90</del><svg aria-hidden="true"><use href="#arrow"/></svg><strong>$14.99</strong></div>
+        </div>
+      </div>
+    </a>
+    <figcaption>Sample listing &nbsp; · &nbsp; A misplaced decimal changes the price tenfold.</figcaption>
+  </figure>
+</section>
+<section class="batch-numbers" aria-label="Workflow at a glance">
+  <div><span class="eyebrow">My listing workflow</span><span>eBay &nbsp; / &nbsp; Toytexx</span></div>
+  <dl>
+  <div><dt>Products per CSV</dt><dd>100</dd></div>
+  <div><dt>Estimated file prep</dt><dd>~5 min</dd></div>
+  <div><dt>AI checks per batch</dt><dd>2</dd></div>
+  <div><dt>Fields I verify</dt><dd>3</dd></div>
+  </dl>
+  <p>Timing covers CSV preparation only. I check stock, price and description separately before upload.</p>
+</section>
+<section id="review" aria-labelledby="review-title">
+  <div class="demo-heading">
+    <div><p class="eyebrow">Interactive sample &nbsp; / &nbsp; Fictional products</p>
+    <h2 id="review-title">Would you list this item?</h2></div>
+    <p>Compare the draft with the catalogue. Use the source value to fix a listing, or hold it back if you’d check with the warehouse first.</p>
+  </div>
+  <noscript>Enable JavaScript to review the sample batch.</noscript>
+  <div class="bench" hidden>
+    <div class="scan">
+      <div><b id="batch-count">100</b> products</div>
+      <div><b id="valid-count"></b> invalid fields</div>
+      <div><b id="diff-count"></b> other mismatches</div>
+      <div><b id="remaining"></b> left to review</div>
+    </div>
+    <div class="progress"><span></span></div>
+    <div class="review-body">
+      <div class="question">
+        <p class="eyebrow" id="sku"></p>
+        <h3 id="item"></h3>
+        <p id="reason"></p>
+      </div>
+      <div class="decision">
+        <table class="compare">
+          <thead><tr><th>Field</th><th>CSV draft</th><th>Catalogue</th></tr></thead>
+          <tbody id="pair"></tbody>
+        </table>
+        <div class="options"><button class="primary" id="correct">Use source value</button>
+        <button class="secondary" id="hold">Hold item</button></div>
+      </div>
+      <div id="finished" hidden>
+        <h3 id="result"></h3>
+        <p id="summary"></p>
+        <button class="primary" id="download">Download sample CSV <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+      </div>
+    </div>
+    <div class="toolbar"><button class="under" id="browse" aria-controls="catalogue" aria-expanded="false">View all 100 rows</button>
+      <button id="undo" disabled>Undo</button><button id="reset">Restart</button>
+    </div>
+    <div id="catalogue" hidden>
+      <label>Show <select id="filter"><option value="all">All products</option><option value="pending">Needs review</option><option value="fixed">Corrected</option><option value="held">On hold</option><option value="ready">Ready for CSV</option></select></label>
+      <div class="scroll-grid" tabindex="0" role="region" aria-label="Sample batch">
+      <table><thead><tr><th>SKU</th><th>Description</th><th>Stock</th><th>Price</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+    <p class="sr-announce" role="status" aria-atomic="true" id="announce"></p>
+  </div>
+  <p class="note">This simulation uses local rules to illustrate two checks. The errors are fictional. The sample CSV uses simplified fields. Nothing connects to AI or eBay.</p>
+</section>
+
+<section id="method" class="split">
+  <div><p class="eyebrow">Behind the workflow</p><h2>What I ask AI to do, and what I check myself</h2>
+  <p>When I moved products to eBay, I already had the product details in our database. I turned those same records into a repeatable import process and taught colleagues how to use it.</p></div>
+  <ol class="steps"><li><b>Prepare the file</b><span>I use a saved prompt to pull the product information together, draft listing copy and arrange the fields for a bulk import.</span></li>
+  <li><b>Ask for two checks</b><span>I have AI check its work twice. In the demo, one pass catches blank or invalid fields. The next catches plausible values that disagree with the source.</span></li>
+  <li><b>Review before upload</b><span>I check the stock count, price and description against the original product information. I decide what goes live.</span></li></ol>
+</section>
+<section class="split elsewhere">
+  <div><p class="eyebrow">Beyond the catalogue</p><h2>Where else I use AI</h2>
+  <p>On Facebook Marketplace alone, I receive at least 100 messages a day. I wanted to spend more of that time on questions that needed a decision.</p></div>
   <div class="tool-list">
-    <details open><summary>Facebook Marketplace messaging</summary><p>I set up AI to answer routine questions and group conversations that need my judgment. I can review those decisions together before replies go out.</p></details>
-    <details><summary>Shopify theme changes</summary><p>I define the change, use AI to help modify the theme and test what shoppers see. I have corrected variant errors, font issues and garbled text.</p><a href="shopify.html">See the storefront <svg aria-hidden="true"><use href="#arrow"/></svg></a></details>
-    <details><summary>Analytics &amp; reporting</summary><p>I use GA4 to guide product placement and pricing. Each week I review sales and inventory with AI, then prepare an Excel report for management and explain what I would change next.</p></details>
-    <details><summary>HiBid listings &amp; images</summary><p>I built a repeatable process for preparing auction images, lot titles and descriptions. I check that the image and item match before publishing.</p><a href="hibid.html">Explore the auctions <svg aria-hidden="true"><use href="#arrow"/></svg></a></details>
-  </div></section><nav aria-label="More projects" class="related"><a href="index.html#work">All projects</a><a href="shopify.html">Shopify <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="hibid.html">HiBid <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="cat-proof.html">AI video <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
+    <details open><summary>Facebook Marketplace replies</summary><p>I set up AI to answer routine questions and collect the ones that need my judgment. I give my answers in one batch, then AI sends each customer the right reply.</p></details>
+    <details><summary>HiBid photos and lot descriptions</summary><p>I built a reusable workflow to prepare auction images, titles and descriptions. I check the listing against the item before publishing.</p><a href="hibid.html">Explore the auctions <svg aria-hidden="true"><use href="#arrow"/></svg></a></details>
+    <details><summary>Shopify storefront changes</summary><p>I specify what needs to change, use ChatGPT to help edit the theme and test the result as a shopper. I’ve fixed incorrect product variants, broken text and font issues this way.</p><a href="shopify.html">See the storefront <svg aria-hidden="true"><use href="#arrow"/></svg></a></details>
+    <details><summary>Weekly sales and inventory reports</summary><p>I use AI to compare sales and stock across our team’s product lines. I prepare the weekly Excel report and walk management through what changed and what I’d try next.</p></details>
+  </div>
+</section><nav aria-label="More projects" class="related"><a href="index.html#work">All projects</a><a href="shopify.html">Shopify <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="hibid.html">HiBid <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="cat-proof.html">AI video <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
 </main>
   <footer class="wrap" id="contact">
     <div><h2>Get in touch</h2><a href="mailto:gdbznwc@gmail.com">gdbznwc@gmail.com <svg aria-hidden="true"><use href="#out"/></svg></a></div>

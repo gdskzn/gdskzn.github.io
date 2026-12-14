@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="portfolio.css">
   
+  <link rel="stylesheet" href="auction.css">
+  <script defer src="auction.js"></script>
 </head>
 <body class="hibid">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,37 +26,109 @@
 </nav></header>
 <main class="wrap" id="main"><a class="return" href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg> All projects</a>
 
-  <section class="case-intro">
-    <div><p class="eyebrow">Toytexx &nbsp; / &nbsp; HiBid auctions</p>
-    <h1>From surplus stock<br><em>to winning bids.</em></h1>
-    <p class="story">I launched Toytexx’s auction channel to clear excess inventory. I selected products, prepared listings, set starting prices and tested new auction formats.</p>
-    <a class="primary" href="#results">See auction results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-    <figure><div class="cover"><div class="scene"><div class="lot-photo" aria-hidden="true">
-  <img src="assets/mystery-auction.webp" alt="" width="1448" height="1086">
-  <div class="trend"><div><strong>+198%</strong><span>HiBid lots sold</span></div><i></i><i></i><i></i></div>
-</div></div></div><figcaption>Mystery box concept illustration &nbsp; · &nbsp; Growth across all HiBid auctions, Sep–Nov 2026</figcaption></figure>
-  </section>
-  <section class="split volume" id="results">
-    <div><p class="eyebrow">HiBid channel &nbsp; / &nbsp; Aug 10 – Nov 30, 2026</p>
-    <h2>151,345 auction views</h2>
-    <p>Across 72 auctions that closed in this period, buyers won 658 lots for a combined CA$34,744 in winning bids, before premiums and taxes.</p>
-    <p class="note">These totals cover all auction formats. Repeat visits count toward views.</p></div>
-    <figure class="auction-report"><a href="assets/hibid-lots.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/hibid-lots.png" width="666" height="351" alt="HiBid chart of lots sold, rising from August through November. Open original screenshot."></a><figcaption class="note">HiBid dashboard · Lots sold, June–November 2026. I calculated the figures here from the individual auction records.</figcaption></figure>
-  </section>
-  <section class="split">
-    <div><p class="eyebrow">September – November 2026</p><h2>Monthly sales volume nearly tripled.</h2>
-    <p>Buyers purchased 349 lots in November, up 198% from 117 in September. Each lot can contain multiple items.</p></div>
-    <div><figure class="bars"><figcaption>Lots sold by closing month · 2026</figcaption><div><span>Sep</span><i><b style="width:33.5244%"></b></i><strong>117</strong></div><div><span>Oct</span><i><b style="width:42.1203%"></b></i><strong>147</strong></div><div><span>Nov</span><i><b style="width:100.0000%"></b></i><strong>349</strong></div></figure><p class="note">Three consecutive full months of auction results.</p></div>
-  </section>
-  <section class="split">
-    <div><p class="eyebrow">Winning bids</p><h2>Up 63.1% in November</h2>
-    <p>The combined value of winning bids rose from CA$9,100 in October to CA$14,838 in November, before buyer premiums and taxes.</p></div>
-    <figure class="cash"><figcaption>Hammer value · CAD</figcaption><div><b>October</b><span>CA$9,100</span><i style="width:61.33%"></i></div><div><b>November</b><span>CA$14,838</span><i style="width:100%"></i></div></figure>
-  </section>
-  <section class="split"><div><p class="eyebrow">Mystery boxes</p><h2>One box became a weekly event.</h2>
-  <p>I first slipped a mystery box into a regular auction. When buyers showed interest, I organized dedicated auctions and grouped boxes by category, including toys and auto parts.</p></div>
-  <div class="thanksgiving"><p class="eyebrow">Thanksgiving auction</p><dl><div><dt>Bidders</dt><dd>13</dd></div><div><dt>Bids</dt><dd>218</dd></div><div><dt>Lots sold</dt><dd>30</dd></div></dl></div>
-  </section><nav aria-label="More projects" class="related"><a href="index.html#work">All projects</a><a href="shopify.html">Shopify <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="listing-workflow.html">Automation <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="cat-proof.html">AI video <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
+  <article class="launch">
+<section class="auction-intro">
+  <div>
+    <p class="eyebrow role">Toytexx <span>HiBid channel launch</span></p>
+    <h1>One mystery box.<br><em>A weekly auction.</em></h1>
+    <p class="story">I launched Toytexx’s HiBid channel to move surplus inventory. I pitched a mystery box, tested it as one lot in a regular auction and turned buyer interest into a weekly series.</p>
+    <div class="actions">
+      <a href="#results" class="primary">Explore the results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="numbers" href="#experiment">How it started</a>
+    </div>
+  </div>
+  <figure>
+    <div class="showpiece">
+      <img src="assets/mystery-auction.webp" class="still" alt="Concept illustration of sealed mystery boxes and an auction gavel." width="1448" height="1086" fetchpriority="high">
+      <a class="source-chart" aria-label="Enlarge the original HiBid chart of lots sold" href="assets/hibid-lots.png">
+       <span><strong>+198%</strong><svg aria-hidden="true"><use href="#out"/></svg></span>
+       <small>Lots sold · Sep–Nov</small>
+       <img src="assets/hibid-lots.png" alt="HiBid dashboard trend for lots sold, June through November 2026." width="666" height="351">
+      </a>
+    </div>
+    <figcaption>Mystery box illustration with the original channel-wide HiBid chart</figcaption>
+  </figure>
+</section>
+<section class="totals" aria-label="All HiBid auction results">
+  <div class="ribbon"><h2>All auction formats</h2><span>Aug 10 – Nov 30, 2026</span></div>
+  <dl>
+    <div><dt>Auction views</dt><dd>151,345</dd></div>
+    <div><dt>Bids placed</dt><dd>1,208</dd></div>
+    <div><dt>Lots sold</dt><dd>658</dd></div>
+    <div><dt>Winning bids</dt><dd>CA$34.7K</dd></div>
+  </dl>
+  <p>72 closed auctions. Views include repeat visits. Winning bids exclude buyer premiums and taxes.</p>
+</section>
+<section class="pairing" id="experiment">
+  <div class="words">
+    <p class="eyebrow">01 &nbsp; / &nbsp; Testing the format</p>
+    <h2>What should stay a surprise?</h2>
+    <p>For my first test, I kept the contents secret and promised that the items inside would be worth at least the winning bid. I then ran dedicated events and grouped boxes by category. Someone looking for auto parts could choose that category and still get a surprise.</p>
+    <p>I also tested a CA$30 starting bid for a box with at least CA$100 in merchandise.</p>
+  </div>
+  <div class="examples">
+    <div class="switcher" role="group" aria-label="Compare two mystery events">
+      <button type="button" aria-pressed="true" aria-controls="oct12">Thanksgiving</button>
+      <button type="button" aria-pressed="false" aria-controls="nov2">Mystery Monday</button>
+    </div>
+    <div aria-live="polite">
+      <div class="slip" id="oct12">
+        <div class="slip-head"><span>One auction</span><time datetime="2026-10-12">Oct 12, 2026</time></div>
+        <h3>Thanksgiving Mystery Harvest</h3>
+        <div class="stubs"><div><b>13</b>Bidders</div><div><b>218</b>Bids</div><div><b>30</b>Lots sold</div></div>
+        <div class="slip-end">Winning bids <b>CA$904</b></div>
+      </div>
+      <div class="slip" id="nov2" hidden>
+        <div class="slip-head"><span>One auction</span><time datetime="2026-11-02">Nov 2, 2026</time></div>
+        <h3>Mystery Monday · CA$10 starts</h3>
+        <div class="stubs"><div><b>10</b>Bidders</div><div><b>108</b>Bids</div><div><b>38</b>Lots sold</div></div>
+        <div class="slip-end">Winning bids <b>CA$430</b></div>
+      </div>
+    </div>
+    <p class="fine">One bidder can place multiple bids. One lot can contain several items.</p>
+  </div>
+</section>
+<section class="pairing" id="results">
+  <div class="words"><p class="eyebrow">02 &nbsp; / &nbsp; Auction formats</p>
+    <h2>Which auctions drew the most bids?</h2>
+    <p>The 28 mystery events drew <strong>637 of 1,208 bids</strong>. The 13 small-business auctions accounted for <strong>CA$22,980</strong> of the CA$34,744 in winning bids.</p>
+    <p>That distinction matters when choosing stock. I’d use a mystery event to attract bids on mixed inventory and a small-business auction to reach buyers looking for volume.</p>
+  </div>
+  <figure class="mix">
+    <div class="key"><span>Mystery</span><span>Small business</span><span>Other</span></div>
+    <p>Share of bids</p><div class="stripchart"><span style="flex-grow:52.731788" aria-label="mystery 52.7%">52.7%</span><span style="flex-grow:15.149007" aria-label="small business 15.1%">15.1%</span><span style="flex-grow:32.119205" aria-label="other 32.1%">32.1%</span></div><p>Share of winning bid value</p><div class="stripchart"><span style="flex-grow:17.184163" aria-label="mystery 17.2%">17.2%</span><span style="flex-grow:66.139672" aria-label="small business 66.1%">66.1%</span><span style="flex-grow:16.676165" aria-label="other 16.7%">16.7%</span></div>
+    <figcaption>All 72 auctions, grouped by title. Mystery includes boxes, pallets and mixed events.</figcaption>
+  </figure>
+</section>
+<section class="pairing" id="growth">
+  <div class="words"><p class="eyebrow">03 &nbsp; / &nbsp; Channel performance</p>
+    <h2>From 117 to 349 lots sold a month</h2>
+    <p>As the calendar grew from nine auctions in September to 45 in November, monthly volume nearly tripled. I selected inventory, wrote listings and tracked results in Excel for weekly meetings with management.</p>
+    <p>My manager set starting prices at first. Once I took over pricing, I weighed inventory age, cost and competitors’ prices. Below-cost clearance still needed approval.</p>
+    <a href="assets/hibid-lots.png" class="chart-link">View original HiBid chart <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+  <div class="monthly">
+    <div role="group" aria-label="Select a monthly measure" class="switcher">
+      <button type="button" aria-pressed="true" aria-controls="month-lots">Lots sold</button>
+      <button type="button" aria-pressed="false" aria-controls="month-hammer">Winning bids</button>
+      <button type="button" aria-pressed="false" aria-controls="month-views">Views</button>
+    </div>
+    <div aria-live="polite"><section id="month-lots" class="series" aria-label="Lots sold by month" ><div class="bars"><div><span>Aug*</span><i><b style="width:12.8940%"></b></i><strong>45</strong></div><div><span>Sep</span><i><b style="width:33.5244%"></b></i><strong>117</strong></div><div><span>Oct</span><i><b style="width:42.1203%"></b></i><strong>147</strong></div><div><span>Nov</span><i><b style="width:100.0000%"></b></i><strong>349</strong></div></div><p>November closed with 349 lots sold, up 198% from 117 in September.</p></section><section id="month-hammer" class="series" aria-label="Winning bids by month" hidden><div class="bars"><div><span>Aug*</span><i><b style="width:5.1826%"></b></i><strong>CA$769</strong></div><div><span>Sep</span><i><b style="width:67.6452%"></b></i><strong>CA$10,037</strong></div><div><span>Oct</span><i><b style="width:61.3290%"></b></i><strong>CA$9,100</strong></div><div><span>Nov</span><i><b style="width:100.0000%"></b></i><strong>CA$14,838</strong></div></div><p>Winning bids rose 63.1% from October to November, before premiums and taxes.</p></section><section id="month-views" class="series" aria-label="Auction views by month" hidden><div class="bars"><div><span>Aug*</span><i><b style="width:20.5343%"></b></i><strong>15,880</strong></div><div><span>Sep</span><i><b style="width:39.8195%"></b></i><strong>30,794</strong></div><div><span>Oct</span><i><b style="width:35.3493%"></b></i><strong>27,337</strong></div><div><span>Nov</span><i><b style="width:100.0000%"></b></i><strong>77,334</strong></div></div><p>November drew 77,334 views, just over half of all views in the four-month window.</p></section></div>
+    <p class="fine">* August starts on the 10th. Figures use auction closing dates in 2026.</p>
+  </div>
+</section>
+<aside class="takeaway">
+  <p class="eyebrow">What I’d measure next</p>
+  <p>More auctions gave buyers more chances to bid. To see how well each format clears inventory, I’d track the share of listed lots that sell and the value recovered per lot.</p>
+</aside>
+</article>
+<dialog id="original" aria-labelledby="chart-title">
+  <form method="dialog"><button aria-label="Close chart"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+  <h2 id="chart-title">HiBid · Lots sold</h2>
+  <img src="assets/hibid-lots.png" alt="Original lots sold chart. The trend rises between August and November.">
+  <p class="fine">This dashboard screenshot spans June to November 2026. I calculated monthly totals from the individual auction records, starting August 10.</p>
+</dialog>
+<nav aria-label="More projects" class="related"><a href="index.html#work">All projects</a><a href="shopify.html">Shopify <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="listing-workflow.html">Automation <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="cat-proof.html">AI video <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
 </main>
   <footer class="wrap" id="contact">
     <div><h2>Get in touch</h2><a href="mailto:gdbznwc@gmail.com">gdbznwc@gmail.com <svg aria-hidden="true"><use href="#out"/></svg></a></div>

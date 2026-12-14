@@ -1,82 +1,82 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guangda Liu • Listing review demo</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:#162d30;font:16px/1.52 "Segoe UI",Arial,sans-serif}main{max-width:1070px;padding:24px 30px 52px;margin:auto}header,.flex,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #a8b8b4;padding-bottom:17px;font-size:13px;font-weight:650;letter-spacing:1.25px;text-transform:uppercase;color:#0a6055}h1{font:normal clamp(32px,4.7vw,53px)/1.1 Georgia,serif;letter-spacing:-1px;margin:33px 0 12px}p{margin:8px 0 18px;max-width:790px}button,select{font:inherit;font-weight:600;border:1px solid #93aba6;color:#204d47;background:#fff;cursor:pointer;border-radius:5px;padding:9px 15px}button.primary{background:#075c50;color:white;border-color:#075c50}button:hover,select:hover{outline:2px solid #639387;outline-offset:2px}button:disabled{opacity:.45;cursor:default;outline:none}button:focus-visible,select:focus-visible{outline:3px solid #d17d30;outline-offset:2px}small,footer{font-size:13px;color:#4b6661}a{color:#06594f}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#427068;margin:25px 0 20px}article{padding:20px 22px;background:#103d3a;color:white}article b{font:34px Georgia;display:block;color:#fff}article span{color:#d6e9e3;font-size:14px}.scroller{overflow:auto;max-height:425px;border:1px solid #cbd7d2;background:white;margin-top:13px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:14px 13px;border-bottom:1px solid #d6dfdc}th{background:#e5eee9;position:sticky;top:0;font-weight:600}td button{font-size:13px;padding:6px 10px}.fix{color:#945021;font-weight:600;background:#fff4e8}.ok{color:#076254;font-weight:600}section{padding:10px 0 20px}h2{font:24px Georgia;margin:0}#note{padding:13px 17px;background:#e1ede6;font-size:15px;max-width:none;border-left:4px solid #157464}details{margin:12px 0 24px}summary{color:#14594c;font-weight:600;cursor:pointer}li{margin:6px 0}footer{border-top:1px solid #b8cbc5;padding:15px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}@media(max-width:620px){main{padding:18px 14px}.nums article{padding:12px 8px}article b{font-size:28px}article span{font-size:12px}th,td{padding:11px 9px}.scroller{max-height:350px}h1{margin-top:24px}button,select{font-size:14px}header{font-size:11px}.flex{align-items:start}#note{font-size:14px}}
-@media(max-width:620px){
-.scroller{max-height:420px}
-thead{display:none}
-table,tbody{display:block}
-tr{display:grid;grid-template-columns:1fr 1.4fr;border-bottom:1px solid #9db6ae}
-td{display:flex;align-items:flex-start;flex-direction:column;white-space:normal;border:0;padding:5px 10px}
-td::before{content:attr(data-label);font-size:11px;color:#516b65;font-weight:500}
-td:nth-child(3){grid-column:1/-1}
-td:last-child{grid-column:1/-1;padding-bottom:10px}
-}
-</style></head><body>
-<main><a style="color:#166548;text-underline-offset:4px" href="listing-workflow.html">← AI &amp; automation</a><header><span>Guangda Liu &nbsp; / &nbsp; Marketplace operations</span><span>Interactive sample · Fictional inventory</span></header>
-<h1>Before 100 listings go live</h1>
-<p>At Toytexx, I used AI to prepare bulk eBay files and checked stock, prices and descriptions before upload. This example uses local rules and fictional products to demonstrate how I review exceptions.</p>
-<div class="nums" aria-live="polite"><article><b>100</b><span>Products in batch</span></article><article><b id="flags">—</b><span>Awaiting review</span></article><article><b id="ready">—</b><span>Rows checked</span></article></div>
-<div class="flex"><div class="actions"><button class="primary" id="run">Run two checks</button><button id="reset">Reset sample</button></div>
-<button type="button" disabled id="download">Download sample CSV</button></div>
-<p role="status" id="note"></p>
-<section><div class="flex"><h2>Listing review</h2><select id="filter" aria-label="Show records"><option value="all">All products</option><option value="flag">Needs review</option><option value="done">Corrected</option></select></div>
-<div class="scroller"><table><thead><tr><th>Sample SKU</th><th>Product</th><th>Field</th><th>Source</th><th>Draft</th><th>Review</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<details><summary>How this example works</summary><ol><li>The first check looks for an empty description, a nonpositive price or an invalid quantity.</li><li>The second compares the three fields with a fictional source catalogue. A valid number can still be wrong.</li><li>Review each flagged value and select “Use source” to correct the draft. Once all rows match, you can download a sample CSV. All work stays in this browser.</li></ol><small>This sample illustrates the review process. The error count is fictional. The CSV uses simplified fields for demonstration.</small></details>
-<footer><span>Guangda Liu &nbsp; • &nbsp; North York, ON</span><a href="https://www.linkedin.com/in/guangda-liu-5790b6183/">LinkedIn</a></footer></main>
-<script>
-const el=id=>document.getElementById(id);
-const products=['Desk lamp','Storage bin','Tote bag','Garden hose','Phone stand','Bath mat','Cable sleeve','Lunch bag','Plant pot','Wall clock'];
-const variants=['Black','White','Slate','Sand','Blue','Olive','Pink','Green','Red','Yellow'];
-const money=x=>'CA$'+x.toFixed(2);
-const fields=['Stock','Price','Description'];
-let items,started;
-function reset(){
- items=Array.from({length:100},(_,i)=>{
- const product=products[i%10],variant=variants[Math.floor(i/10)];
- const src=[12+i%23,Math.round((9.99+i%14*2)*100)/100,variant+' '+product.toLowerCase()];
- return {sku:'DEMO-'+String(i+1).padStart(3,'0'),product,src,draft:[...src],fixed:false}
- });
- items[0].draft[0]=21;items[1].draft[1]=0;items[2].draft[2]='';items[3].draft[2]='Blue garden hose';items[4].draft[1]=71.99;
- items.forEach(row=>{row.previewField=Math.max(0,row.src.findIndex((v,j)=>row.draft[j]!==v))});
- started=false;el('filter').value='all';render();
-}
-function mismatch(row){
- if(!started)return -1;
- if(!Number.isInteger(row.draft[0])||row.draft[0]<0)return 0;
- if(row.draft[1]<=0)return 1;
- if(!row.draft[2].trim())return 2;
- return row.src.findIndex((v,j)=>row.draft[j]!==v);
-}
-function show(row,idx){
- const tr=document.createElement('tr');
- const col=idx>=0?idx:(row.checkedField??row.previewField??0);
- const value=x=>col===1?money(x):String(x||'Empty');
- const info=[row.sku,row.product,fields[col],value(row.src[col]),value(row.draft[col])];
- info.forEach((x,j)=>{const td=tr.insertCell();td.dataset.label=['SKU','Product','Field','Source','Draft'][j];td.textContent=x;if(j===4&&idx>=0)td.className='fix'});
- const last=tr.insertCell();
- if(idx>=0){
- const approve=document.createElement('button');approve.textContent='Use source';approve.setAttribute('aria-label','Use source for '+row.sku);
- approve.onclick=()=>{row.checkedField=idx;row.draft[idx]=row.src[idx];row.fixed=true;render()};last.append(approve);
- }else{last.textContent=started?(row.fixed?'Corrected':'Matched'):'Unchecked';if(started)last.className='ok'}
- return tr
-}
-function render(){
- const flags=items.filter(x=>mismatch(x)>=0).length;
- el('flags').textContent=started?flags:'—';el('ready').textContent=started?100-flags:0;
- el('download').disabled=!started||flags>0;el('run').disabled=started;el('filter').disabled=!started;
- if(started&&!flags&&el('filter').value==='flag')el('filter').value='done';
- el('note').textContent=!started?'Run the checks to find differences between a draft upload and its source records.':flags?flags+' rows need attention. Compare each draft with the source before accepting a correction.':'All 100 records match. The five corrected rows are available under “Corrected”.';
- const target=el('rows');target.replaceChildren();
- items.forEach(x=>{const idx=mismatch(x);if(el('filter').value==='flag'&&idx<0||el('filter').value==='done'&&!x.fixed)return;target.append(show(x,idx))});
- if(!target.childElementCount){let td=target.insertRow().insertCell();td.colSpan=6;td.textContent='No rows in this view.'}
-}
-el('run').onclick=()=>{started=true;el('filter').value='flag';render()};
-el('reset').onclick=reset;el('filter').onchange=render;
-el('download').onclick=()=>{
- if(!started||items.some(x=>mismatch(x)>=0))return;
- const csv=['Sample SKU,Stock,Price CAD,Description',...items.map(r=>[r.sku,r.draft[0],r.draft[1].toFixed(2),r.draft[2]].join(','))].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Demo-100-products.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
-};reset();
-</script></body></html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive listing review | Guangda Liu</title>
+  <meta name="description" content="A hands-on eBay batch review and examples of AI-assisted customer support, analytics and website changes.">
+  <meta name="theme-color" content="#f8f7f0">
+  <link rel="icon" href="assets/gl.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="portfolio.css">
+  
+<link rel="stylesheet" href="automation.css">
+  <script defer src="review.js"></script>
+</head>
+<body class="listing-workflow standalone">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap" id="top">
+    <a class="wordmark" href="index.html" aria-label="Guangda Liu, home"><img src="assets/gl.svg" width="55" height="42" alt="">Guangda Liu</a>
+<nav aria-label="Main"><a href="shopify.html">Shopify</a><a href="hibid.html">HiBid</a><a href="listing-workflow.html" aria-current="page">Automation</a><a href="cat-proof.html">AI video</a><a href="about.html">About</a>      <a class="resume" href="Guangda-Liu.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg aria-hidden="true"><use href="#out"/></svg></a>
+</nav></header>
+<main class="wrap" id="main"><a class="return" href="listing-workflow.html"><svg aria-hidden="true"><use href="#arrow"/></svg> AI automation</a>
+<section id="review" aria-labelledby="review-title">
+  <div class="demo-heading">
+    <div><p class="eyebrow">Interactive sample &nbsp; / &nbsp; Fictional products</p>
+    <h1 id="review-title">Would you list this item?</h1></div>
+    <p>Compare the draft with the catalogue. Use the source value to fix a listing, or hold it back if you’d check with the warehouse first.</p>
+  </div>
+  <noscript>Enable JavaScript to review the sample batch.</noscript>
+  <div class="bench" hidden>
+    <div class="scan">
+      <div><b id="batch-count">100</b> products</div>
+      <div><b id="valid-count"></b> invalid fields</div>
+      <div><b id="diff-count"></b> other mismatches</div>
+      <div><b id="remaining"></b> left to review</div>
+    </div>
+    <div class="progress"><span></span></div>
+    <div class="review-body">
+      <div class="question">
+        <p class="eyebrow" id="sku"></p>
+        <h3 id="item"></h3>
+        <p id="reason"></p>
+      </div>
+      <div class="decision">
+        <table class="compare">
+          <thead><tr><th>Field</th><th>CSV draft</th><th>Catalogue</th></tr></thead>
+          <tbody id="pair"></tbody>
+        </table>
+        <div class="options"><button class="primary" id="correct">Use source value</button>
+        <button class="secondary" id="hold">Hold item</button></div>
+      </div>
+      <div id="finished" hidden>
+        <h3 id="result"></h3>
+        <p id="summary"></p>
+        <button class="primary" id="download">Download sample CSV <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+      </div>
+    </div>
+    <div class="toolbar"><button class="under" id="browse" aria-controls="catalogue" aria-expanded="false">View all 100 rows</button>
+      <button id="undo" disabled>Undo</button><button id="reset">Restart</button>
+    </div>
+    <div id="catalogue" hidden>
+      <label>Show <select id="filter"><option value="all">All products</option><option value="pending">Needs review</option><option value="fixed">Corrected</option><option value="held">On hold</option><option value="ready">Ready for CSV</option></select></label>
+      <div class="scroll-grid" tabindex="0" role="region" aria-label="Sample batch">
+      <table><thead><tr><th>SKU</th><th>Description</th><th>Stock</th><th>Price</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+    <p class="sr-announce" role="status" aria-atomic="true" id="announce"></p>
+  </div>
+  <p class="note">This simulation uses local rules to illustrate two checks. The errors are fictional. The sample CSV uses simplified fields. Nothing connects to AI or eBay.</p>
+</section>
+<nav aria-label="More projects" class="related"><a href="index.html#work">All projects</a><a href="shopify.html">Shopify <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="hibid.html">HiBid <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="cat-proof.html">AI video <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
+</main>
+  <footer class="wrap" id="contact">
+    <div><h2>Get in touch</h2><a href="mailto:gdbznwc@gmail.com">gdbznwc@gmail.com <svg aria-hidden="true"><use href="#out"/></svg></a></div>
+    <div class="links"><a href="https://www.linkedin.com/in/guangda-liu-5790b6183/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a><a href="#top">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </footer>
+
+</body></html>

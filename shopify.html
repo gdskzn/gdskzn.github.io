@@ -9,7 +9,8 @@
   <link rel="icon" href="assets/gl.svg" type="image/svg+xml">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="portfolio.css">
-  <script defer src="home.js"></script>
+  <link rel="stylesheet" href="store.css">
+  <script defer src="store.js"></script>
 </head>
 <body class="shopify">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,67 +25,115 @@
 </nav></header>
 <main class="wrap" id="main"><a class="return" href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg> All projects</a>
 
-<section class="lead" aria-labelledby="featured">      <div class="pitch">
-        <p class="eyebrow role">Intexca <span>Shopify</span></p>
-        <h1 id="featured">105 orders<br><em>in 30 days.</em></h1>
-        <p class="story">Intexca’s Shopify store averaged about one order a month when I took over. I redesigned the storefront, wrote buying guides and tested seasonal offers, all with <strong>zero ad spend.</strong></p>
-        <div class="actions">
-          <a class="primary" href="#changes"><span>What I changed</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="numbers" href="#results" aria-haspopup="dialog">See the numbers</a>
-        </div>
+<article class="case">
+<section class="opening" aria-labelledby="featured">
+  <div class="debut">
+    <p class="eyebrow role">Intexca <span>Shopify at Toytexx</span></p>
+    <h1 id="featured">105 orders<br><em>in 30 days.</em></h1>
+    <p class="story">Intexca averaged about one order a month when I took over. I redesigned the storefront, wrote buying guides and ran seasonal promotions with <strong>zero ad spend.</strong></p>
+    <div class="actions"><a href="#changes" class="primary">Explore my work <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#results" class="numbers" aria-haspopup="dialog">Order details</a></div>
+  </div>
+  <div class="showcase">
+    <div class="switch" role="group" aria-label="Compare homepage designs">
+      <button type="button" aria-pressed="false" aria-controls="spring">Before</button>
+      <button type="button" aria-pressed="true" aria-controls="holiday">Redesign</button>
+      <button type="button" aria-pressed="false" aria-controls="sale">Black Friday</button>
+    </div>
+    <div aria-live="polite">
+      <figure class="version" id="spring" hidden>
+        <div class="desk"><a class="zoom" href="assets/spring-preview.jpg" aria-label="Enlarge the original theme preview"><img src="assets/spring-preview.jpg" alt="The previous spring sale theme with a general banner and featured collection."></a></div>
+        <figcaption>Archived theme preview · A spring promotion led into a general product collection.</figcaption>
+      </figure>
+      <figure class="version" id="holiday">
+        <div class="desk"><a class="zoom" href="assets/home.png" aria-label="Enlarge the redesigned holiday storefront"><img fetchpriority="high" src="assets/home.png" alt="Intexca holiday storefront with a gifts under CA$40 banner and Shop Gifts button."></a></div>
+        <figcaption>Holiday redesign · I gave shoppers a budget and a direct link to gifts under CA$40.</figcaption>
+      </figure>
+      <figure class="version" id="sale" hidden>
+        <div class="desk"><a class="zoom" href="assets/black-friday-desktop.jpg" aria-label="Enlarge the Black Friday storefront"><img src="assets/black-friday-desktop.jpg" alt="Black Friday promotion with 20% off orders of CA$50 or more and free standard shipping."></a></div>
+        <figcaption>Black Friday · I put the discount, minimum spend and shipping terms together.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section id="results" aria-label="Order results">
+  <div class="equallength">
+    <div><p class="eyebrow">17× as many orders · 102 days each</p>
+      <h2>3 <span>→</span> 51 <small>orders</small></h2>
+      <p>Before and after I took over · 2026</p></div>
+    <div class="bars">
+      <div><span>Mar 29 – Jul 8</span><i><b style="width:5.88235%"></b></i><strong>3</strong></div>
+      <div><span>Jul 9 – Oct 18</span><i><b style="width:100%"></b></i><strong>51</strong></div>
+    </div>
+  </div>
+  <div class="later">
+    <div><p class="eyebrow">Later 30-day window</p><h2>105 <small>orders</small></h2><p>Storewide · CA$0 ad spend</p></div>
+    <button type="button" class="proof" aria-haspopup="dialog" aria-label="See the Shopify order totals and comparison periods"><img width="113" height="65" alt="Shopify reported 105 orders, up 169% against its own comparison period." src="assets/orders.png"><span>Shopify report ↗</span></button>
+  </div>
+</section>
+<nav class="jump" aria-label="Jump to a section"><a href="#changes">01 &nbsp; Storefront</a><a href="#search">02 &nbsp; Search</a><a href="#offers">03 &nbsp; Promotions</a><a href="#checkout">04 &nbsp; Checkout &amp; email</a></nav>
+
+<section class="chapter" id="changes">
+  <div class="chapter-text">
+    <p class="eyebrow">01 &nbsp; / &nbsp; Storefront design</p>
+    <h2>Keeping the offer visible on mobile</h2>
+    <p>During a September update, a mobile banner cut off part of the discount text. Replacing the image could also clear the link to the collection.</p>
+    <p>I defined the changes, used AI to update the Shopify theme code and tested the results. My checklist for each promotion included the desktop layout, the mobile crop and the products behind the button.</p>
+  </div>
+  <figure class="campaign">
+    <div class="mock"><a class="zoom" href="assets/black-friday-desktop.jpg" aria-label="Enlarge desktop campaign"><img loading="lazy" src="assets/black-friday-desktop.jpg" alt="Black Friday desktop banner."></a><a class="zoom" href="assets/black-friday-mobile-preview.jpg" aria-label="Enlarge mobile preview"><img loading="lazy" src="assets/black-friday-mobile-preview.jpg" alt="Mobile theme preview showing the same Black Friday offer."></a></div>
+    <figcaption>Black Friday · Desktop storefront and mobile theme preview</figcaption>
+  </figure>
+</section>
+<section class="chapter" id="search">
+  <div class="chapter-text"><p class="eyebrow">02 &nbsp; / &nbsp; SEO &amp; AI search</p>
+    <h2>Turning search questions into buying guides</h2>
+    <p>For a cordless vacuum, a battery life claim means little without the power setting. I used questions like this to write or update <strong>22+ buying guides</strong> and link readers to relevant products.</p>
+    <p>I reviewed queries in Google Search Console and rewrote product descriptions for search engines and AI assistants. In GA4, I looked at shopping behaviour to decide which products to feature.</p>
+    <div class="samples"><a href="https://intexca.ca/blogs/news/cordless-vacuum-cleaner-buying-guide" target="_blank" rel="noopener">Vacuum guide ↗</a><a href="https://intexca.ca/blogs/news/expandable-garden-hose-vs-regular-hose" target="_blank" rel="noopener">Hose comparison ↗</a></div>
+  </div>
+  <figure class="report"><p class="eyebrow">My first 102 days &nbsp; / &nbsp; 2026</p>
+  <h3>Where the 51 orders came from</h3>
+  <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="channel"><i></i>Google organic search <b>20</b></div>
+  <div class="channel"><i></i>ChatGPT referrals <b>4</b></div>
+  <div class="channel"><i></i>Other or unknown sources <b>27</b></div>
+  <figcaption>Shopify’s last non-direct click report, July 9 to October 18. These are storewide referrals. The report doesn’t measure how many orders a guide generated.</figcaption>
+  </figure>
+</section>
+<section class="offers" id="offers">
+  <div class="chapter-text"><p class="eyebrow">03 &nbsp; / &nbsp; Pricing &amp; promotions</p><h2>How much more do I need to spend?</h2>
+    <p>I tested free shipping above a spending threshold, then adjusted prices and tried free standard shipping with no minimum. For Black Friday, I kept shipping free and used a CA$50 threshold for the extra discount.</p></div>
+  <div class="twins">
+    <figure class="cards">
+      <a class="zoom" href="assets/cards.png"><img loading="lazy" src="assets/cards.png" alt="Four product cards with original prices, sale prices, savings and shipping badges."></a>
+      <figcaption><b>On the product grid</b> I showed the savings in dollars alongside the percentage discount and shipping terms.</figcaption>
+    </figure>
+    <div class="cart-block">
+      <div class="trial">
+        <div class="trial-title"><span>Try the cart offer</span><button type="button" id="reset">Reset</button></div>
+        <div role="group" class="rates" aria-label="Choose a campaign phase"><button type="button" aria-pressed="true" data-rate="15">Early offer · 15%</button><button type="button" aria-pressed="false" data-rate="20">Black Friday · 20%</button></div>
+        <label for="subtotal">Cart subtotal <output id="amount" for="subtotal">CA$17.99</output></label>
+        <input type="range" min="0" max="8000" step="1" value="1799" id="subtotal" aria-describedby="gap">
+        <div id="gap" role="status">Add CA$32.01 to unlock 15% off.</div>
+        <button type="button" id="threshold">Set cart to CA$50</button>
       </div>
-      <section class="gallery" aria-roledescription="carousel" aria-label="Intexca Shopify work">
-        <div class="stage">
-          <figure class="slide first" aria-label="1 of 3" data-title="Holiday storefront mockups">
-            <div class="browser">
-              <div class="chrome" aria-hidden="true"><i></i><span>intexca.ca</span></div>
-              <div class="desktop-shop"><img src="assets/home.png" width="1897" height="902" alt="Intexca’s holiday homepage featuring gifts under CA$40." fetchpriority="high"></div>
-              <img class="strip" src="assets/cards.png" width="1100" height="376" alt="Sale prices, savings and shipping labels on the product grid.">
-            </div>
-            <div class="phone" role="img" aria-label="A mobile mockup using Intexca’s deals banner and product cards.">
-              <div class="screen" aria-hidden="true">
-                <div class="status"><span>9:41</span><b></b><i></i></div>
-                <div class="phone-nav"><i></i><span></span><svg viewBox="0 0 22 22"><path d="M5 8h12l1 12H4L5 8ZM8 9V6a3 3 0 0 1 6 0v3"/></svg></div>
-                <div class="banner"><img src="assets/deals.png" width="1897" height="949" alt=""></div>
-                <div class="perks">Free standard shipping</div>
-                <div class="mobile-cards"><img src="assets/cards.png" width="1100" height="376" alt=""><img src="assets/cards.png" width="1100" height="376" alt=""></div>
-                <div class="phone-bottom">intexca.ca</div>
-              </div>
-            </div>
-          </figure>
-          <figure class="slide second" aria-label="2 of 3" data-title="Product pricing &amp; shipping" hidden>
-            <div class="catalogue"><div class="products"><img src="assets/cards.png" width="1100" height="376" alt="Two Intexca product listings with a discount, original price, sale price, savings and a free shipping badge."></div></div>
-          </figure>
-          <figure class="slide third" aria-label="3 of 3" data-title="Black Friday cart offer" hidden>
-            <div class="basket"><div class="cart-shot"><img src="assets/cart.png" width="1869" height="884" alt="A CA$17.99 cart showing the CA$32.01 still needed to unlock an extra 15% off."></div></div>
-            <div class="detail">
-              <div class="meter" aria-hidden="true"><span></span></div>
-              <p><b>CA$32.01</b> more to unlock 15% off</p>
-            </div>
-          </figure>
-        </div>
-        <div class="caption">
-          <div class="legend" aria-live="polite" aria-atomic="true"><span class="count">01 / 03</span><span id="caption">Holiday storefront mockups</span></div>
-          <div class="controls" hidden>
-            <button class="prev" aria-label="Previous storefront image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-            <button class="next" aria-label="Next storefront image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          </div>
-        </div>
-      </section>
+      <p class="sim-note"><b>In the cart</b> This interactive example starts with the CA$17.99 subtotal from the <a class="zoom" href="assets/cart.png" data-description="Early Black Friday cart preview with CA$32.01 remaining to unlock 15% off.">original cart preview ↗</a>.</p>
+    </div>
+  </div>
 </section>
-<section class="split" id="results">
-  <div><p class="eyebrow">Orders before and after handover</p><h2>17 times as many orders</h2>
-  <p>In the 102 days before I took over, Intexca received three orders. In my first 102 days, the same store received 51. A later rolling 30-day report showed 105 orders across the store.</p></div>
-  <div><figure class="bars"><figcaption>Shopify orders · 102 days per period</figcaption><div><span>Before</span><i><b style="width:5.8824%"></b></i><strong>3</strong></div><div><span>After</span><i><b style="width:100.0000%"></b></i><strong>51</strong></div></figure><p class="note">Mar 29 – Jul 8 and Jul 9 – Oct 18, 2026. The later 30-day total is separate.</p></div>
+<section class="chapter" id="checkout">
+  <div class="chapter-text">
+    <p class="eyebrow">04 &nbsp; / &nbsp; Checkout &amp; email</p>
+    <h2>Giving shoppers a way back</h2>
+    <p>I added a map of our GTA locations and marked the pickup point in Markham. I expanded payment options beyond PayPal to include Visa, Mastercard and American Express, and showed the options on product pages.</p>
+    <p>I designed a signup form offering 10% off a first order. For shoppers who started checkout and left, I set up a Shopify email with a direct link back to their cart.</p>
+    <a class="zoom maplink" href="assets/local-map.png" data-description="Store map with eight GTA locations and a separate Markham pickup point.">View the store map ↗</a>
+  </div>
+  <figure><div class="mail"><a class="zoom" href="assets/signup-form.png"><img loading="lazy" src="assets/signup-form.png" alt="Signup form offering 10% off a first purchase."></a><a class="zoom" href="assets/checkout-email-preview.png"><img loading="lazy" src="assets/checkout-email-preview.png" alt="Shopify checkout reminder preview with a link back to the cart."></a></div>
+   <figcaption>First-order signup form and abandoned checkout email preview</figcaption></figure>
 </section>
-<section class="split" id="changes">
-  <div><p class="eyebrow">Merchandising</p><h2>Making the offer clear</h2><p>I put discounts, dollar savings and shipping terms together on product cards. During an early Black Friday offer, a shopper with CA$17.99 in the cart could see that another CA$32.01 would unlock 15% off.</p></div>
-  <img class="wide" src="assets/cards.png" alt="Discount percentage, free shipping, regular price and savings on four Intexca products.">
-</section>
-<section class="split">
-  <div><p class="eyebrow">Product discovery</p><h2>Answering questions before checkout</h2></div>
-  <div><p>I used Google Analytics and Search Console to guide changes to product copy and placement. I wrote buying guides that helped shoppers compare products and linked each guide to items in the store.</p><a class="read" href="editorial.html">Read two guides <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-</section><nav aria-label="More projects" class="related"><a href="index.html#work">All projects</a><a href="hibid.html">HiBid <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="listing-workflow.html">Automation <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="cat-proof.html">AI video <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
+<aside class="lesson"><p class="eyebrow">What I’d test next</p><p>I changed pricing and shipping together. Next time, I’d hold prices steady and compare the two shipping offers on similar products, tracking completed orders and margin per order.</p></aside>
+</article><nav aria-label="More projects" class="related"><a href="index.html#work">All projects</a><a href="hibid.html">HiBid <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="listing-workflow.html">Automation <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="cat-proof.html">AI video <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
 </main>
   <footer class="wrap" id="contact">
     <div><h2>Get in touch</h2><a href="mailto:gdbznwc@gmail.com">gdbznwc@gmail.com <svg aria-hidden="true"><use href="#out"/></svg></a></div>
@@ -96,13 +145,15 @@
     <h2 id="data-title">Behind the 105 orders</h2>
     <dl>
       <div><dt>Before I took over</dt><dd><strong>3 orders in 102 days</strong>March 29 to July 8, 2026. That works out to about one order per month.</dd></div>
-      <div><dt>After the redesign</dt><dd><strong>105 orders in 30 days</strong>Shopify reported this total for the whole store over a rolling 30-day period. I used no paid ads, influencer partnerships or product gifting.</dd></div>
+      <div><dt>My first 102 days</dt><dd><strong>51 orders in 102 days</strong>July 9 to October 18, 2026. Both 102-day totals cover the whole store.</dd></div>
+      <div><dt>Later reporting window</dt><dd><strong>105 orders in 30 days</strong>Shopify reported this total for the whole store over a rolling 30-day period. I used no paid ads, influencer partnerships or product gifting.</dd></div>
     </dl>
     <figure class="source">
       <img src="assets/orders.png" width="113" height="65" alt="Shopify dashboard showing 105 orders, up 169%.">
-      <figcaption>Shopify’s +169% compares with a separate period of about 39 orders. It uses a different baseline from the 102 days above.</figcaption>
+      <figcaption>The +169% on this screenshot uses Shopify’s own comparison period of about 39 orders. The screenshot does not show the dates.</figcaption>
     </figure>
     <a class="read" href="#changes">What I changed <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </dialog>
 
+<dialog id="lightbox" aria-labelledby="legend"><form method="dialog"><button aria-label="Close image"><svg aria-hidden="true"><use href="#close"/></svg></button></form><p id="legend"></p><img alt=""></dialog>
 </body></html>
